@@ -1,25 +1,29 @@
 # Temperance
 
-*Nothing in excess.* A calorie and kilojoule journal that runs as a web app on iPhone.
+*Nothing in excess.* A calorie and kilojoule logbook that runs as a web app on iPhone, styled as a night-ops HUD.
 
 ## Features
 
-- **Setup calculator.** Daily maintenance from the National Academies (2023) *Dietary Reference Intakes for Energy* equations (sex, age, height, weight and activity level), with resting energy from Mifflin-St Jeor for reference. Goals from lose 1 kg a week to gain 0.5 kg a week.
+- **Setup calculator** (Operator, Tempo, Objective, Target). Daily maintenance from the National Academies (2023) *Dietary Reference Intakes for Energy* equations (sex, age, height, weight and activity level), with resting energy from Mifflin-St Jeor for reference. Objectives from lose 1 kg a week to gain 0.5 kg a week.
 - **Saved foods.** Store a food per serving or per 100 g, in kcal or kJ (enter Australian labels as printed). Foods sort by most recent use.
 - **Quick add** for one-off entries.
-- **Progress ring** that fills through the day and shows an ember overflow arc past your target.
-- **Journal.** Month calendar with a mini ring for each logged day. Tap a day to see what you ate and how it compared with that day's target.
-- **Weight log** with a trend chart. After two weeks of logs and weigh-ins, the app calculates your real maintenance from your own intake and weight trend, and offers it as your new target.
-- **kcal / kJ toggle** in Settings.
-- **Backup.** Export to a JSON file (share sheet on iPhone) and import to restore.
-- **Offline.** A service worker caches the app after the first visit.
-- A daily line from Stoic, Taoist, biblical and Nietzschean texts, each checked against a public-domain translation. Tap it for the next one.
+- **Reticle display.** A 60-segment ring fills through the day: green within limits, amber from 90%, red past target, with an inner red ring showing how far over.
+- **Intake log** with the 24-hour time each entry went in.
+- **Logbook.** Month grid with a fill bar for each logged day and a marker for weigh-ins. Tap a day for its report.
+- **Weight log** with a trend chart. After two weeks of logs and weigh-ins, the app calibrates your real maintenance from your own intake and weight trend, and offers it as your new target.
+- **kcal / kJ toggle** in Config.
+- **Backup.** Export to a JSON file (share sheet on iPhone) and import to restore. Backups from version 1 still load.
+- **Offline.** A service worker caches the app and its fonts after the first visit.
+- **Zoom locked.** Pinch and double-tap zoom are disabled.
+- **Daily brief.** A line from Stoic, Taoist, biblical, Nietzschean and martial texts (Sun Tzu, Leonidas via Plutarch), each checked against a public-domain translation. Tap it for the next one.
+
+Fonts: Barlow Condensed and Share Tech Mono, both under the SIL Open Font License (licence files in `fonts/`).
 
 ## Put it on GitHub Pages
 
 1. Create a new **public** repository on GitHub, e.g. `temperance`. (GitHub Pages on a free account needs a public repo. The repo holds only code; your data never leaves your phone.)
-2. **Add file → Upload files**, and upload these seven files to the root of the repo:
-   `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`
+2. **Add file → Upload files**, and upload the app files to the root of the repo:
+   `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, plus the `fonts/` folder.
    (`README.md` and `icon.svg` are optional.)
 3. **Settings → Pages.** Under *Build and deployment*, set Source to **Deploy from a branch**, Branch **main**, folder **/ (root)**, then **Save**.
 4. Wait a minute, then open `https://<your-username>.github.io/temperance/` in **Safari** on your iPhone.

@@ -50,6 +50,14 @@ a{color:var(--nv)}
   var(--bg)}
 #bg:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);opacity:.55}
 
+/* iOS 26 can lay a blur behind the clock. It takes a solid colour instead from a strip pinned to the top edge, so iPhones
+   and iPads get one in the shade the background has there, with the same shade as the page's root colour. */
+#edge{display:none}
+@supports (-webkit-touch-callout:none){
+  html{background-color:#0b140a}
+  #edge{display:block;position:fixed;z-index:30;top:0;left:0;width:100%;height:max(6px,env(safe-area-inset-top));background-color:#0b140a;pointer-events:none}
+}
+
 #view{position:relative;z-index:1;max-width:560px;margin:0 auto;
   padding:calc(env(safe-area-inset-top) + 8px) 16px calc(var(--tabh) + env(safe-area-inset-bottom) + 28px);animation:boot .35s ease}
 #view.notabs{padding-bottom:calc(env(safe-area-inset-bottom) + 28px)}
@@ -274,6 +282,7 @@ input[type=date].inp{min-height:54px;font:400 18px var(--mono)}
 </head>
 <body>
 <div id="bg"></div>
+<div id="edge" aria-hidden="true"></div>
 <main id="view"></main>
 <nav id="tabs" hidden>
   <button data-tab="today" aria-label="Today">
